@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"c:/Users/IgorA/Downloads/app_evasao_academica-20260615T165011Z-3-001/app_evasao_academica/static\")",
+      "Bash(ls \"c:/Users/IgorA/Downloads/\" | grep -i senac)",
+      "Read(//c/Users/IgorA/Downloads/**)",
+      "Bash(cp \"c:/Users/IgorA/Downloads/logo-senac.jpg\" \"c:/Users/IgorA/Downloads/app_evasao_academica-20260615T165011Z-3-001/app_evasao_academica/static/logo-senac.jpg\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\IgorA\\Downloads\\app_evasao_academica-20260615T165011Z-3-001\\app_evasao_academica",
+      "c:\\Users\\IgorA\\Downloads"
+    ]
+  }
+}

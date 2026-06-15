@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senac — Monitoramento de Risco Acadêmico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --blue:       #003087;
+            --blue-mid:   #00449e;
+            --blue-light: #dce8f8;
+            --orange:     #F7941D;
+            --orange-dk:  #d97a08;
+            --bg:         #eef2f9;
+            --card:       #ffffff;
+            --text:       #1a2b4a;
+            --muted:      #607090;
+            --radius:     14px;
+            --shadow:     0 8px 40px rgba(0,48,135,.13);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 16px 64px;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 660px;
+            overflow: hidden;
+        }
+
+        /* ── TOPO COM A LOGO ── */
+        .card-top {
+            background: #fff;
+            padding: 28px 36px 20px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        .card-top img {
+            width: 130px;
+            height: auto;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .card-top-text h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--blue);
+            line-height: 1.4;
+        }
+
+        .card-top-text p {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-top: 3px;
+            font-weight: 400;
+        }
+
+        /* ── HEADER AZUL ── */
+        .card-header {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+            padding: 22px 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px; right: -30px;
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: rgba(247,148,29,.08);
+            pointer-events: none;
+        }
+
+        .card-header h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            position: relative;
+        }
+
+        .card-header p {
+            font-size: .84rem;
+            color: rgba(255,255,255,.7);
+            margin-top: 5px;
+            font-weight: 300;
+            max-width: 480px;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .orange-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange) 0%, var(--orange-dk) 100%);
+        }
+
+        /* ── CORPO ── */
+        .card-body { padding: 32px 36px; }
+
+        /* ── GRID DO FORMULÁRIO ── */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+
+        label {
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #c8d5e8;
+            border-radius: 8px;
+            font-size: .95rem;
+            font-family: 'Roboto', sans-serif;
+            color: var(--text);
+            background: #f7faff;
+            transition: border-color .2s, box-shadow .2s;
+            -moz-appearance: textfield;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--blue-mid);
+            box-shadow: 0 0 0 3px rgba(0,68,158,.12);
+            background: #fff;
+        }
+
+        .hint {
+            font-size: .74rem;
+            color: var(--muted);
+        }
+
+        /* ── BOTÃO ── */
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dk) 100%);
+            color: #fff;
+            font-size: .95rem;
+            font-weight: 700;
+            font-family: 'Roboto', sans-serif;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            letter-spacing: .03em;
+            transition: transform .15s, box-shadow .15s;
+            box-shadow: 0 4px 18px rgba(247,148,29,.32);
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(247,148,29,.42);
+        }
+
+        .btn-submit:active { transform: translateY(0); }
+
+        /* ── RESULTADO ── */
+        .result-section { margin-top: 26px; }
+
+        .result-card {
+            border-radius: 10px;
+            padding: 20px 22px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            animation: slideUp .35s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-card.evadido    { background: #fff4f2; border: 1.5px solid #fca99a; }
+        .result-card.matriculado{ background: #f0f5ff; border: 1.5px solid #93b4f5; }
+        .result-card.concluido  { background: #f0fdf4; border: 1.5px solid #86efac; }
+
+        .result-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+        .evadido    .result-dot { background: #ef4444; }
+        .matriculado .result-dot { background: #3b82f6; }
+        .concluido  .result-dot { background: #22c55e; }
+
+        .result-info .tag {
+            display: inline-block;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: 2px 9px;
+            border-radius: 20px;
+            margin-bottom: 5px;
+        }
+
+        .evadido    .tag { background: #fee2e2; color: #b91c1c; }
+        .matriculado .tag { background: #dbeafe; color: #1d4ed8; }
+        .concluido  .tag { background: #dcfce7; color: #15803d; }
+
+        .result-info h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .result-info p {
+            font-size: .86rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            margin-top: 28px;
+            font-size: .76rem;
+            color: #9aabc5;
+            text-align: center;
+        }
+
+        /* ── RESPONSIVO ── */
+        @media (max-width: 500px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: 1; }
+            .card-body { padding: 22px 18px; }
+            .card-top { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .card-header { padding: 18px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <!-- TOPO COM LOGO -->
+        <div class="card-top">
+            <img src="{{ url_for('static', filename='logo-senac.jpg') }}" alt="Senac">
+            <div class="card-top-text">
+                <h1>Serviço Nacional de Aprendizagem Comercial</h1>
+                <p>Sistema Institucional de Acompanhamento Pedagógico</p>
+            </div>
+        </div>
+
+        <!-- FAIXA AZUL COM TÍTULO -->
+        <div class="card-header">
+            <h2>Monitoramento de Risco Acadêmico</h2>
+            <p>
+                Ferramenta de apoio à coordenação e equipe pedagógica para
+                identificar estudantes em situação de vulnerabilidade acadêmica.
+            </p>
+        </div>
+        <div class="orange-bar"></div>
+
+        <!-- FORMULÁRIO -->
+        <div class="card-body">
+            <form method="POST">
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label for="nota_admissao">Nota de admissão</label>
+                        <input type="number" step="0.01" id="nota_admissao"
+                               name="nota_admissao" placeholder="Ex: 127.50" required
+                               value="{{ request.form.nota_admissao if request.form.nota_admissao else '' }}">
+                        <span class="hint">Nota obtida no processo seletivo de ingresso ao curso</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="media_1">Média — 1º Semestre</label>
+                        <input type="number" step="0.01" id="media_1"
+                               name="media_1" placeholder="Ex: 13.5" required
+                               value="{{ request.form.media_1 if request.form.media_1 else '' }}">
+                        <span class="hint">Média geral do 1º semestre letivo</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="media_2">Média — 2º Semestre</label>
+                        <input type="number" step="0.01" id="media_2"
+                               name="media_2" placeholder="Ex: 11.0" required
+                               value="{{ request.form.media_2 if request.form.media_2 else '' }}">
+                        <span class="hint">Média geral do 2º semestre letivo</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aprovadas_1">Aprovações — 1º Semestre</label>
+                        <input type="number" id="aprovadas_1"
+                               name="aprovadas_1" placeholder="Ex: 5" required min="0"
+                               value="{{ request.form.aprovadas_1 if request.form.aprovadas_1 else '' }}">
+                        <span class="hint">Número de disciplinas aprovadas</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aprovadas_2">Aprovações — 2º Semestre</label>
+                        <input type="number" id="aprovadas_2"
+                               name="aprovadas_2" placeholder="Ex: 4" required min="0"
+                               value="{{ request.form.aprovadas_2 if request.form.aprovadas_2 else '' }}">
+                        <span class="hint">Número de disciplinas aprovadas</span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn-submit">Analisar situação do estudante</button>
+            </form>
+
+            <!-- RESULTADO -->
+            {% if resultado %}
+            {% set cls = 'evadido' if resultado == 'Evadido' else ('concluido' if resultado == 'Concluído' else 'matriculado') %}
+            <div class="result-section">
+                <div class="result-card {{ cls }}">
+                    <div class="result-dot"></div>
+                    <div class="result-info">
+                        <span class="tag">Situação prevista</span>
+                        <h3>{{ resultado }}</h3>
+                        <p>{{ alerta }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Senac &mdash; Serviço Nacional de Aprendizagem Comercial
+    </footer>
+
+</body>
+</html>
